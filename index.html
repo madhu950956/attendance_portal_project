@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendancePortal - Employee Attendance Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>AttendancePortal</h1>
+                    <p>Sign in to your account</p>
+                </div>
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email or Username</label>
+                        <input type="text" id="email" class="form-control" value="john.doe@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-control" value="password123" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn--primary btn--full-width">Sign In</button>
+                    </div>
+                    <div id="login-error" class="error-message hidden"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <button id="sidebar-toggle" class="sidebar-toggle">☰</button>
+                <h2 id="page-title">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <span class="user-name">John Doe</span>
+                    <button id="logout-btn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>AttendancePortal</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="mark-attendance">
+                    <span class="nav-icon">✓</span>
+                    <span class="nav-text">Mark Attendance</span>
+                </button>
+                <button class="nav-item" data-page="view-records">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">View Records</span>
+                </button>
+                <button class="nav-item" data-page="leave-management">
+                    <span class="nav-icon">🗓️</span>
+                    <span class="nav-text">Leave Management</span>
+                </button>
+                <button class="nav-item" data-page="reports">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">Reports</span>
+                </button>
+                <button class="nav-item" data-page="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">Settings</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="card dashboard-card">
+                        <div class="card__body">
+                            <h3>Today's Status</h3>
+                            <div class="status-info">
+                                <div class="status-item">
+                                    <span class="status-label">Check In:</span>
+                                    <span id="today-checkin" class="status-value">09:00 AM</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Status:</span>
+                                    <span class="status status--success">Present</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card dashboard-card">
+                        <div class="card__body">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button id="quick-checkin" class="btn btn--primary btn--sm">Check In</button>
+                                <button id="quick-checkout" class="btn btn--outline btn--sm">Check Out</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card dashboard-card">
+                        <div class="card__body">
+                            <h3>This Month</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value">22</span>
+                                    <span class="stat-label">Days Present</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">8</span>
+                                    <span class="stat-label">Hours Today</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card dashboard-card">
+                        <div class="card__body">
+                            <h3>Leave Balance</h3>
+                            <div class="leave-summary">
+                                <div class="leave-item">
+                                    <span class="leave-type">Annual Leave</span>
+                                    <span class="leave-balance">15 days left</span>
+                                </div>
+                                <div class="leave-item">
+                                    <span class="leave-type">Sick Leave</span>
+                                    <span class="leave-balance">8 days left</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mark Attendance -->
+            <div id="mark-attendance" class="content-section">
+                <div class="attendance-container">
+                    <div class="current-time">
+                        <h2 id="current-date">Thursday, October 09, 2025</h2>
+                        <div id="current-time" class="time-display">11:00:00 AM</div>
+                    </div>
+
+                    <div class="attendance-actions">
+                        <button id="checkin-btn" class="attendance-btn checkin-btn">
+                            <span class="btn-icon">🕘</span>
+                            <span class="btn-text">Check In</span>
+                        </button>
+                        <button id="checkout-btn" class="attendance-btn checkout-btn">
+                            <span class="btn-icon">🕕</span>
+                            <span class="btn-text">Check Out</span>
+                        </button>
+                    </div>
+
+                    <div class="location-info">
+                        <span class="location-icon">📍</span>
+                        <span>Office Location - Main Building</span>
+                    </div>
+
+                    <div id="attendance-message" class="attendance-message hidden"></div>
+
+                    <div class="today-summary card">
+                        <div class="card__body">
+                            <h3>Today's Activity</h3>
+                            <div id="today-activity" class="activity-list">
+                                <div class="activity-item">
+                                    <span class="activity-time">09:00 AM</span>
+                                    <span class="activity-type">Check In</span>
+                                    <span class="activity-status status--success">✓</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Records -->
+            <div id="view-records" class="content-section">
+                <div class="records-header">
+                    <h2>Attendance Records</h2>
+                    <div class="records-filters">
+                        <select id="month-filter" class="form-control">
+                            <option value="10">October 2025</option>
+                            <option value="9">September 2025</option>
+                            <option value="8">August 2025</option>
+                        </select>
+                        <button class="btn btn--outline btn--sm">Export</button>
+                    </div>
+                </div>
+
+                <div class="records-content">
+                    <div class="calendar-view card">
+                        <div class="card__body">
+                            <h3>Calendar View</h3>
+                            <div id="attendance-calendar" class="calendar-grid">
+                                <!-- Calendar will be generated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="records-table card">
+                        <div class="card__body">
+                            <h3>Detailed Records</h3>
+                            <div class="table-container">
+                                <table class="attendance-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Check In</th>
+                                            <th>Check Out</th>
+                                            <th>Hours</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="records-tbody">
+                                        <!-- Records will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leave Management -->
+            <div id="leave-management" class="content-section">
+                <div class="leave-header">
+                    <h2>Leave Management</h2>
+                    <button id="apply-leave-btn" class="btn btn--primary">Apply for Leave</button>
+                </div>
+
+                <div class="leave-content">
+                    <div class="leave-balance-cards">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Annual Leave</h3>
+                                <div class="balance-info">
+                                    <span class="balance-number">15</span>
+                                    <span class="balance-text">days remaining</span>
+                                </div>
+                                <div class="balance-bar">
+                                    <div class="balance-progress" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Sick Leave</h3>
+                                <div class="balance-info">
+                                    <span class="balance-number">8</span>
+                                    <span class="balance-text">days remaining</span>
+                                </div>
+                                <div class="balance-bar">
+                                    <div class="balance-progress" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Personal Leave</h3>
+                                <div class="balance-info">
+                                    <span class="balance-number">3</span>
+                                    <span class="balance-text">days remaining</span>
+                                </div>
+                                <div class="balance-bar">
+                                    <div class="balance-progress" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="leave-requests card">
+                        <div class="card__body">
+                            <h3>Recent Leave Requests</h3>
+                            <div class="table-container">
+                                <table class="leave-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Days</th>
+                                            <th>Reason</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leave-requests-tbody">
+                                        <tr>
+                                            <td>Oct 15, 2025</td>
+                                            <td>Annual Leave</td>
+                                            <td>3</td>
+                                            <td>Family vacation</td>
+                                            <td><span class="status status--warning">Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sep 28, 2025</td>
+                                            <td>Sick Leave</td>
+                                            <td>1</td>
+                                            <td>Medical appointment</td>
+                                            <td><span class="status status--success">Approved</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports -->
+            <div id="reports" class="content-section">
+                <div class="reports-header">
+                    <h2>Attendance Reports</h2>
+                    <select class="form-control">
+                        <option>Last 30 Days</option>
+                        <option>Last 3 Months</option>
+                        <option>This Year</option>
+                    </select>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Attendance Overview</h3>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="attendance-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Monthly Statistics</h3>
+                            <div class="stats-list">
+                                <div class="stat-row">
+                                    <span>Total Working Days:</span>
+                                    <span class="stat-value">22</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Days Present:</span>
+                                    <span class="stat-value">20</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Days Absent:</span>
+                                    <span class="stat-value">2</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Attendance %:</span>
+                                    <span class="stat-value">91%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Avg Hours/Day:</span>
+                                    <span class="stat-value">8.5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Overtime Tracking</h3>
+                            <div class="overtime-info">
+                                <div class="overtime-item">
+                                    <span class="overtime-label">This Month:</span>
+                                    <span class="overtime-value">12 hours</span>
+                                </div>
+                                <div class="overtime-item">
+                                    <span class="overtime-label">This Quarter:</span>
+                                    <span class="overtime-value">45 hours</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="settings" class="content-section">
+                <div class="settings-header">
+                    <h2>Settings</h2>
+                </div>
+
+                <div class="settings-content">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Profile Information</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" value="john.doe@company.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Department</label>
+                                    <input type="text" class="form-control" value="Engineering">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Position</label>
+                                    <input type="text" class="form-control" value="Software Developer">
+                                </div>
+                                <button type="submit" class="btn btn--primary">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Notification Preferences</h3>
+                            <div class="preferences-list">
+                                <div class="preference-item">
+                                    <label class="preference-label">
+                                        <input type="checkbox" checked>
+                                        Email reminders for attendance
+                                    </label>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="preference-label">
+                                        <input type="checkbox" checked>
+                                        Leave request notifications
+                                    </label>
+                                </div>
+                                <div class="preference-item">
+                                    <label class="preference-label">
+                                        <input type="checkbox">
+                                        Weekly attendance reports
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>System Settings</h3>
+                            <div class="system-settings">
+                                <div class="setting-item">
+                                    <label class="form-label">Time Zone</label>
+                                    <select class="form-control">
+                                        <option>Asia/Kolkata (IST)</option>
+                                        <option>America/New_York (EST)</option>
+                                        <option>Europe/London (GMT)</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="form-label">Date Format</label>
+                                    <select class="form-control">
+                                        <option>DD/MM/YYYY</option>
+                                        <option>MM/DD/YYYY</option>
+                                        <option>YYYY-MM-DD</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Leave Application Modal -->
+    <div id="leave-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Apply for Leave</h3>
+                <button id="close-modal" class="modal-close">×</button>
+            </div>
+            <form id="leave-form" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Leave Type</label>
+                    <select id="leave-type" class="form-control" required>
+                        <option value="">Select leave type</option>
+                        <option value="annual">Annual Leave</option>
+                        <option value="sick">Sick Leave</option>
+                        <option value="personal">Personal Leave</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Start Date</label>
+                    <input type="date" id="leave-start" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">End Date</label>
+                    <input type="date" id="leave-end" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reason</label>
+                    <textarea id="leave-reason" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancel-leave" class="btn btn--outline">Cancel</button>
+                    <button type="submit" class="btn btn--primary">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

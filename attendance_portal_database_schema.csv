@@ -1,0 +1,13 @@
+Table,Primary_Key,Key_Fields,Purpose
+users,user_id,"username, email, password_hash, role, created_at, is_active",Store user authentication and authorization data
+employees,employee_id,"employee_code, first_name, last_name, email, phone, hire_date, department_id, position_id, user_id",Employee personal and professional information
+departments,department_id,"department_name, description, manager_id, created_at",Organization department structure
+positions,position_id,"position_title, description, department_id, salary_range",Job positions and roles within departments
+shifts,shift_id,"shift_name, start_time, end_time, days_of_week, grace_period",Work shift definitions and schedules
+attendance_records,attendance_id,"employee_id, check_in_time, check_out_time, date, status, location, device_id, shift_id",Daily attendance check-in/out records
+leave_requests,leave_request_id,"employee_id, leave_type_id, start_date, end_date, reason, status, approved_by, created_at",Employee leave applications and approvals
+leave_types,leave_type_id,"leave_name, description, max_days_per_year, requires_approval","Types of leaves available (sick, vacation, etc.)"
+holidays,holiday_id,"holiday_name, date, description, is_mandatory",Company holidays and non-working days
+payroll_integration,payroll_id,"employee_id, month, year, total_hours, overtime_hours, deductions, net_pay",Integration data for payroll processing
+audit_logs,log_id,"user_id, action, table_name, record_id, timestamp, ip_address",System activity logs for security and compliance
+notifications,notification_id,"user_id, message, type, is_read, created_at, expires_at",System notifications and alerts to users
